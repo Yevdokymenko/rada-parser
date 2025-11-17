@@ -1,0 +1,76 @@
+import requests, json, os, re
+from bs4 import BeautifulSoup
+
+# --- КОНФІГУРАЦІЯ ТА ДОПОМІЖНІ ФУНКЦІЇ ---
+API_DEPUTIES_URL_XML = "https://data.rada.gov.ua/ogd/mps/skl9/mps-data.xml"
+FACTION_MAP = { "слуга народу": "СН", "європейська солідарність": "ЄС", "батьківщина": "Батьківщина", "голос": "Голос", "довіра": "Довіра", "за майбутнє": "За майбутнє", "платформа за життя та мир": "ПЗЖМ", "відновлення україни": "Відновлення", "опозиційна платформа - за життя": "ОПЗЖ" }
+deputies_cache = None
+
+def get_faction_abbreviation(full_faction_name: str):
+    if not isinstance(full_faction_name, str): return "Не вказано"
+    for key, value in FACTION_MAP.items():
+        if key in full_faction_name.lower(): return value
+    return full_faction_name.replace("фракції політичної партії", "").strip()
+
+def cache_all_deputies():
+    global deputies_cache
+    if deputies_cache is not None: return deputies_cache
+    print("    [i] Завантажую та кешую дані депутатів з XML API...")
+    deputies_cache = {}
+    try:
+        response = requests.get(API_DEPUTIES_URL_XML, timeout=30); response.raise_for_status()
+        soup = BeautifulSoup(response.content, "xml")
+        for mp in soup.find_all('mp'):
+            full_name = f"{mp.surname.text} {mp.firstname.text} {mp.patronymic.text}".strip()
+            faction, committee = "Позафракційний", ""
+            for post in mp.find_all('post_fr'):
+                if post.find('is_fr') and post.find('is_fr').text == '1': faction = post.find('association_name').text
+                if post.find('type') and post.find('type').text == '2': committee = post.find('association_name').text
+            deputies_cache[full_name.lower()] = {"faction": get_faction_abbreviation(faction), "committee": committee}
+    except Exception as e: print(f"    [!!!] Помилка кешування: {e}")
+    print(f"    > Закешовано {len(deputies_cache)} депутатів.")
+    return deputies_cache
+
+def normalize_committee_name(full_name: str):
+    if not isinstance(full_name, str): return ""
+    keyword = "з питань"; start_index = full_name.find(keyword)
+    if start_index != -1: return full_name[start_index + len(keyword):].lower().strip()
+    return full_name.lower().strip()
+
+def main():
+    print("--- Запуск фінального виправлення даних ініціаторів v15 ---")
+    cache_all_deputies()
+    db_files = [f for f in os.listdir('.') if f.endswith('_database.json')]
+
+    for db_file in db_files:
+        print(f"\n--- Обробка: {db_file} ---")
+        database, needs_saving = [], False
+        try:
+            with open(db_file, 'r', encoding='utf-8') as f: database = json.load(f)
+        except Exception as e: print(f"    [!] Помилка читання: {e}"); continue
+        
+        for bill_data in database:
+            initiator_name = bill_data.get('initiator', '').replace(' та ін.', '').strip()
+            search_name = ' '.join(initiator_name.split()[:3]).lower()
+            
+            deputy_data = deputies_cache.get(search_name)
+            if deputy_data:
+                needs_update = (bill_data.get('initiator_faction') != deputy_data['faction'])
+                if needs_update:
+                    print(f"  > Виправляю ЗП #{bill_data.get('number')}, ініціатор: {initiator_name}")
+                    bill_data['initiator_faction'] = deputy_data['faction']
+                    normalized_main = normalize_committee_name(bill_data.get('main_committee', ''))
+                    normalized_deputy = normalize_committee_name(deputy_data.get('committee', ''))
+                    bill_data['is_initiator_in_main_committee'] = normalized_main in normalized_deputy
+                    needs_saving = True
+        
+        if needs_saving:
+            print(f"    > Зберігаю виправлення в {db_file}...")
+            with open(db_file, 'w', encoding='utf-8') as f: json.dump(database, f, ensure_ascii=False, indent=4)
+        else:
+            print("    > Виправлень не потребує.")
+
+    print("\n--- Виправлення завершено! ---")
+
+if __name__ == "__main__":
+    main()

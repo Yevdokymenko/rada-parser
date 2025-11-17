@@ -1,0 +1,117 @@
+{
+    "agrar_parser.py": {
+        "bot_token": "8396826509:AAHBi3PfWXzuptqylcKr097QzwRmbl24sLc",
+        "chat_id": "-1002612986858",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komagropolit_skl9#Text"
+    },
+    "anticorruption_parser.py": {
+        "bot_token": "8231274692:AAE4CHsvMNjs-takCU7kgOrl3YX6VOPh_do",
+        "chat_id": "-1002755046197",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-crimecor_skl9#Text"
+    },
+    "budget_parser.py": {
+        "bot_token": "8399857508:AAECga52clc12lLEFqKdRqHY3EVVyaqb_SY",
+        "chat_id": "-1002904004931",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-budget_skl9#Text"
+    },
+    "humanitarian_parser.py": {
+        "bot_token": "8388980114:AAGbnf_P9CMmHCkEIDu6ujZb5anASUJn2sU",
+        "chat_id": "-1003064997342",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-kompkd_skl9#Text"
+    },
+    "ecological_parser.py": {
+        "bot_token": "8240698098:AAEa89crrU-T8UgpurcCzxJoy5nUZu3qCKM",
+        "chat_id": "-1002910733842",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komekolog_skl9#Text"
+    },
+    "economic_dev_parser.py": {
+        "bot_token": "8466031856:AAHoAJx-WMnY-3i0MHjph5d5Q8yU0AhU3bo",
+        "chat_id": "-1003071727870",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komprompol_skl9#Text"
+    },
+    "energy_parser.py": {
+        "bot_token": "7757392209:AAGuyCNb1aSQgD5MFJKM0KtdGLdh91_AleI",
+        "chat_id": "-1002778855031",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-kompek_skl9#Text"
+    },
+    "health_parser.py": {
+        "bot_token": "8246219787:AAHnTk8FGh6fTeW2ib-Fq6cEiO44SjFHQFg",
+        "chat_id": "-1003077613352",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komzdrav_skl9#Text"
+    },
+    "foreign_policy_parser.py": {
+        "bot_token": "8090407667:AAGGsBdvFGLAH_17xHee_Ez0SEA52pg9kFU",
+        "chat_id": "-1002947219452",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komzak_skl9#Text"
+    },
+    "eu_integration_parser.py": {
+        "bot_token": "8344128427:AAGPppk05L-o025GZpPBTWtw7llNPQYavIw",
+        "chat_id": "-1002753957869",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-comeuroint_skl9#Text"
+    },
+    "youth_sport_parser.py": {
+        "bot_token": "8388432071:AAENVWtXm6D8MkF7BWL2Q5aMNe_mKFDS_Ts",
+        "chat_id": "-1003083007774",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komsport_skl9#Text"
+    },
+    "national_security_parser.py": {
+        "bot_token": "8324518530:AAHN1eNXLhPWr6MA-hBUIs8ROcfGeP-lHSs",
+        "chat_id": "-1002952829086",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komnbor_skl9#Text"
+    },
+    "state_building_parser.py": {
+        "bot_token": "8475300028:AAHyqPdNHyR1iI1E7HlYRstCb1yKuTkK5dA",
+        "chat_id": "-1002937910966",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komsamovr_skl9#Text"
+    },
+    "education_parser.py": {
+        "bot_token": "8284741816:AAGUwD2k6TAlyTzNhMtYWZ41GitEektK1Jo",
+        "chat_id": "-1003038982480",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-kno_skl9#Text"
+    },
+    "human_rights_parser.py": {
+        "bot_token": "8150298995:AAFUc7_Wn9QTD32jJ_JrD9j2qMi7JUyYb0I",
+        "chat_id": "-1002937111704",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-kompravlud_skl9#Text"
+    },
+    "legal_policy_parser.py": {
+        "bot_token": "7587058901:AAGtj70CNs2myS8zHBBCz53G8MM7BqJUNcU",
+        "chat_id": "-1002851546907",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-kompravpol_skl9#Text"
+    },
+    "law_enforcement_parser.py": {
+        "bot_token": "8005409262:AAGuHascldgelUS9fZQBOpFx0K1BQpa7jmY",
+        "chat_id": "-1003012543860",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komzakonpr_skl9#Text"
+    },
+    "rules_parser.py": {
+        "bot_token": "8260640075:AAHWuH8h9rrIuJV0kZx-0UAJ4xbtZYkVRTg",
+        "chat_id": "-1002932046113",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-reglament_skl9#Text"
+    },
+    "freedom_speech_parser.py": {
+        "bot_token": "8332333345:AAHjjIgPKBgNyCTvXyXYQ7Ev6rlXjENxEHQ",
+        "chat_id": "-1003058139845",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komsvobslova_skl9#Text"
+    },
+    "social_policy_parser.py": {
+        "bot_token": "7744438827:AAFNgzlaUysRpxnLXCYB2LOkjYJ2wFMWoKk",
+        "chat_id": "-1002955190778",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komspip_skl9#Text"
+    },
+    "transport_parser.py": {
+        "bot_token": "7922644127:AAET1_wXtyEIRXDFSai76u2jv1p507szd2s",
+        "chat_id": "-1002901320477",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komtrans_skl9#Text"
+    },
+    "finance_parser.py": {
+        "bot_token": "8366429905:AAGACYLwTfmBYXloD6CuDQWIl6iPa8V2vLE",
+        "chat_id": "-1002924443545",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komfinbank_skl9#Text"
+    },
+    "digital_transformation_parser.py": {
+        "bot_token": "8413672226:AAFCcBCiYCPDO9ZQ3jjnzknmsfNeS8N-zMs",
+        "chat_id": "-1002852307588",
+        "committee_page_url": "https://people.rada.gov.ua/body/view/cmt-komit_skl9#Text"
+    }
+}

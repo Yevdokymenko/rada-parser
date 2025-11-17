@@ -1,0 +1,498 @@
+<!DOCTYPE html><html><head>    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />       <meta http-equiv="X-UA-Compatible" content="IE=9">      <title>Офіційний портал Верховної Ради України</title>        <link rel="stylesheet" type="text/css" href="https://iportal.rada.gov.ua/sources/default/main_page/css/style.css" />    <link rel="stylesheet" type="text/css" href="https://iportal.rada.gov.ua/sources/default/main_page/css/jNice.css" />    <link rel="stylesheet" type="text/css" href="https://iportal.rada.gov.ua/sources/default/main_page/css/ui-lightness/jquery-ui-1.8.18.custom.css" />        <link rel="stylesheet" type="text/css" href="https://iportal.rada.gov.ua/sources/default/main_page/css/skin.css" />            <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/jquery-1.7.1.min.js"></script>    <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/jquery.jNice.js"></script>          <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/jquery-ui.js"></script>     <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/cufon/cufon-yui.js"></script>    <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/cufon/Helvetica-L_400.font.js"></script>    <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/cufon/cufon-settings.js"></script>    <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/jquery.cycle.all.js"></script>     <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/jquery.jcarousel.min.js"></script>                            <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/datepicker_local/jquery.ui.datepicker-uk.js"></script>                 <!-- jScrollPane -->        <link type="text/css" href="https://iportal.rada.gov.ua/sources/default/main_page/css/jquery.jscrollpane.css" rel="stylesheet" media="all" />        <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/jquery.jscrollpane.min.js"></script>            <script type="text/javascript" src="https://iportal.rada.gov.ua/sources/default/main_page/js/jquery.mousewheel.js"></script>                      <style id="antiClickjack"> body{display:none !important;}</style>              <script>if (self === top) {       var antiClickjack = document.getElementById("antiClickjack");       antiClickjack.parentNode.removeChild(antiClickjack);   } else {       top.location = self.location;   }</script>      <!-- end jScrollPane -->     <!--[if !IE 9]>    	<link rel="stylesheet" href="https://iportal.rada.gov.ua/sources/default/main_page/css/ie.css" type="text/css" media="screen" />    <![endif]-->                    	<script>                    		$(document).ready(function() {			$( ".tabs_block" ).tabs();			$( ".multimedia .tabs_block" ).tabs("option", "selected", 1);                        $( ".multimedia .tabs_block" ).bind( "tabsselect", function(event, ui) {                              $('#media_show').attr('href', $(".multimedia .tabs_block .multimedia_tab:eq("+ui.index+")").attr('url_show'));                        });                                                                                    			$('.cycle').cycle({				fx:     'fade', 				pager:  '#cycle_pager'			});			$('#mycarousel').jcarousel({							});			$('.archive_date').datepicker({                                onClose:function(){                                       $(this).parent().removeClass('active');                                },				beforeShow: function(input, inst){                                        inst.dpDiv.css({marginTop: -input.offsetHeight + 20 + 'px', marginLeft: input.offsetWidth - 185 + 'px'});                                        $(this).parent().addClass('active');                                },                                onSelect: function(dateText, inst) {                                    document.location.href = '/archive/' + dateText;                                }                                                                            			});                                                                                /*--------------------------------  Menu navigation   */                           $('#nav a.root').click(function(){                             var li = $(this).parents('li');                                                             li.children('.submenu').hide();                                                            var leftposition = li.position();                            $('#nav li').removeClass('active');                            li.addClass('active');                            li.children('.submenu').show();                                if (leftposition.left > 0)                                 li.children('.submenu').css('margin-left', -leftposition.left - 1 + 'px');                            return false;                                                         });                        /* TimeOur ID */                                                        var TimeOutId;                                                                             $('#nav').mouseleave(function(){                            var NavLi = $(this).children('.submenu');                            TimeOutId = setTimeout(function(){NavLi.hide();                             $('#nav li').removeClass('active');},400);                                                        });                         $('#nav').mouseenter(function(){                            clearTimeout(TimeOutId);                          });                 /*--------------------------------------------------------------------  */ 			$('.announce_overflow').jScrollPane({showArrows: true});		});                                        	</script>        </head><body><div id="page">	<!-- header -->    <div id="header">    	<!-- lang block -->    	<div class="lang_block">        	 <ul class="lang_menu">                                                                                                <li class="active">Укр</li>                                                                                                                        <li><a href="http://iportal.rada.gov.ua/en">eng</a></li>                                                                                              </ul>        	<ul class="map_menu">                    <li><a style= "top: 1px" href="https://www.rada.gov.ua/rss/news">RSS</a></li>                                 <li><a style= "top: 1px" href="https://iportal.rada.gov.ua/map/">мапа сайту</a></li>                    <li><img src="https://iportal.rada.gov.ua/img/tel_cont.jpg"/><a style= "top: -5px" href="http://w1.c1.rada.gov.ua/pls/site2/p_aparat">контакти</a></li>                    <li><img src="https://iportal.rada.gov.ua/img/rada_online.jpg"/><a style= "top: -5px" href="https://www.rada.gov.ua/video/rada-tv/64430.html">рада онлайн</a></li>                    <li><img src="https://iportal.rada.gov.ua/img/press_center.jpg"/><a style= "top: -5px" href="https://www.rada.gov.ua/documents/contacts/117555.html">прес-служба</a></li>                </ul>                         </div>    	<!-- end lang block -->                <!-- main header -->        <div class="header_body">        	<div class="logo">            	<a href="https://www.rada.gov.ua/">      		   						    			    </a>					</div>		                                                                 <div class="sign_info">                        <a href="https://itd.rada.gov.ua/petitions/" target="_blank" ><img style="margin-top: -4px;" src="https://iportal.rada.gov.ua/img/sign.jpg" title="Електронні петиції"/><span style="top: -5px; position: relative;"> Електронні петиції</span></a>                                        </div>                    <br/>                    <div class="session_info" style="margin-left: 100px">                        <a href="https://itd.rada.gov.ua/pubd" style="text-decoration: none;" target="_blank" ><img style="margin-top: -6px;" src="https://iportal.rada.gov.ua/img/sign.jpg" title="Електронні петиції"/><span style="top: -8px; position: relative; "> Громадське обговорення законопроектів</span></a>                                        </div>                    <br>                    <div class="session_info" style="margin-left: 100px">                        <a href="https://itd.rada.gov.ua/idsrv/" style="text-decoration: none;" target="_blank" ><img style="margin-top: -7px;" src="https://iportal.rada.gov.ua/img/sign.jpg" title="Електронні петиції"/><span style="top: -5px; position: relative; "> Електронний кабінет громадянина</span></a>                                        </div>                        <br/><br/>                        <div class="session_info" style="margin-top: -14px;">                     <a href="https://itd.rada.gov.ua/PublicPolicy" style="text-decoration: none;"  target="_blank"><img style="margin-top: 2px;" src="https://iportal.rada.gov.ua/img/sign.jpg" title="Порядки денні пленарних засідань"/><span style="top: -5px; position: relative;"> Повний цикл публічної політики</span></a>                    </div>                                                                <br/><br/>                   <div class="search_block" style="margin-top: -20px">                                    <form method="get" action="https://iportal.rada.gov.ua/search">                    <input type="submit" class="search_button" value="Пошук" /><input type="text" class="search_input"  name="search" />                    <input  name="submit_form" type="hidden" value="true" />                    <input  name="sort" type="hidden" value="2" />                </form>                             </div>                                </div>        <!-- end main header -->		        <!-- menu -->	        <div  id="nav">  	    	                <!--TOP MENU cut --><ul>    <li  class="first">        <a href="#"  class="root">Головна</a>        <div class="submenu">                        <div class="submenu_col">                <h3>Архів за скликаннями</h3>                <p>8 скликання (2014-2019)</p>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=9">Народні депутати</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_arh_h1?nom_skl=8">Хронологія розгляду</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_arh_el_h?nom_skl=8">Електронний протокол</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_authorities?skl=9                           ">Органи Верховної Ради України</a></li>                                    </ul>                <p>7 скликання (2012-2014)</p>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=8">Народні депутати</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_arh_h1?nom_skl=7">Хронологія розгляду</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_authorities?skl=8                           ">Органи Верховної Ради України</a></li>                                    </ul>                <p>6 скликання (2007-2012)</p>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=7">Народні депутати</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_arh_h1?nom_skl=6">Хронологія розгляду</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_authorities?skl=7                           ">Органи Верховної Ради України</a></li>                                    </ul>                <p>5 скликання (2006-2007)</p>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=6">Народні депутати</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_arh_h1?nom_skl=5">Хронологія розгляду</a></li>                    <li><a href="https://www.rada.gov.ua/news/45949.html">Правова база діяльності</a></li>                </ul>                <p>Архів скликань попередніх років</p>                <ul>                    <li><a href="https://www.rada.gov.ua/news/arhiv_sklykan/98990.html">Скликання 1990-2006 років</a></li>                </ul>                            </div>                        <div class="submenu_col">                <h3>Контрольна діяльність</h3>                                 <p>Депутатські запити</p>                                 <ul>                     <li><a href="http://w1.c1.rada.gov.ua/pls/zweb2/pkg_depzap.search_form">Пошук за реквізитами</a></li>                </ul>                    </div>                        <div class="submenu_col">                             <h3>Парламентаризм в Україні</h3>                                <ul>                    <li><a href="https://www.rada.gov.ua/documents/parliamentarism/45945.html">Становлення української державності</a></li>                    <li><a href="http://static.rada.gov.ua/NEWSAJT/site/const/index.html">Конституційний процес в Україні</a></li>                                    </ul>            </div><!--            <div class="submenu_col">                <br>                <h3>Голосування за день</h3>                <ul>                    <li><a target="_blank" href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_dep_ngol_2?kod=1">Статистика голосувань</a></li>                    <li><a target="_blank" href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_dep_ngol_3?kod=0">Топ-25 лідерів голосувань</a></li>                    <li><a target="_blank" href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_dep_ngol_3?kod=1">Топ-25 антилідерів голосувань</a></li>                    <li><a target="_blank" href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_dep_ngol?kod=1">Останні 5 голосувань (онлайн)</a></li>                </ul>            </div>-->        </div>    </li>    <li >        <a href="#"  class="root">Законотворчість</a>        <div class="submenu">            <div class="submenu_col">                <h3>Законопроекти</h3>                <ul>                    <li><a href="https://itd.rada.gov.ua/billInfo">Пошук за реквізитами</a></li>                    <li><a href="https://zakon.rada.gov.ua/go/g31">Планування законопроектної роботи</a></li>                    <li><a href="http://static.rada.gov.ua/site/bills/info/zak_rules.pdf">Правила оформлення проектів законів та основні вимоги законодавчої техніки</a></li>                    <li><a href="https://itd.rada.gov.ua/billInfo/Bills/period">Зареєстровані за поточний тиждень</a></li>                    <li><a href="https://itd.rada.gov.ua/billInfo/Bills/ProvidedDeputy">Надано народним депутатам</a></li>                    <li><a href="https://itd.rada.gov.ua/billInfo/Bills/providedDeputyRelDoc">Надано народним депутатам   до законопроектів</a></li>                   <li><a href="https://itd.rada.gov.ua/billInfo/Bills/commBillProc">Знаходяться на розгляді в комітетах</a></li>                                                  <li><a href="https://itd.rada.gov.ua/billInfo/Bills/lawList">Прийняті на поточній сесії</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/zweb2/webproc2">Архів. Пошук законопроектів III-IX скл.(1-6 сесія)</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/zweb2/pkg_zpsended.by_date">Архів. Надано народним депутатам України <br>III-IX скл.(1-6 сесія)</a></li>                </ul>            </div>            <div class="submenu_col">                <h3>Пленарні засідання</h3>                <p>Планування та порядок розгляду питань</p>                <ul>                    <li><a target ="_blank" href="https://www.rada.gov.ua/meeting/awt">Календарний план проведення сесії</a></li>                    <li><a href="http://static.rada.gov.ua/zakon/new/WR/pd_index.html">Порядок денний сесії</a></li>                    <li><a href="http://static.rada.gov.ua/zakon/new/WR/index.htm">Розклад пленарних засідань</a></li>                    <li><a href="https://www.rada.gov.ua/meeting/awt">Порядки денні пленарних засідань</a></li>                    <li><a href="http://static.rada.gov.ua/zakon/new/RK/index.htm">Тижневі графіки засідань комітетів</a></li>                </ul>                <p>Погоджувальні ради</p>                <ul>                    <li><a target ="_blank" href="http://w1.c1.rada.gov.ua/pls/prada/ns_el_h">Електронний протокол</a></li>                    <li><a href="https://www.rada.gov.ua/meeting/stenpog">Стенограми погоджувальних рад</a></li>                </ul>                   <p>Розгляд питань порядку денного</p>                <ul>                    <li><a href="https://www.rada.gov.ua/news/hpz9">Хід пленарних засідань</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_h1">Хронологія розгляду</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_pd1">Результати розгляду</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_el_h">Електронний протокол</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/ns_el_h_stat">Статистика голосувань за вибраний період</a></li>                    <li><a href="https://www.rada.gov.ua/meeting/faxiv">Оперативна інформація</a></li>                    <li><a href="https://www.rada.gov.ua/meeting/stenogr">Стенограми пленарних засідань</a></li>                    <li><a href="https://www.rada.gov.ua/documents/Stenbul_pz">Стенографічні бюлетені пленарних засідань</a></li>                </ul>            </div>            <div class="submenu_col">                <h3>Парламентські слухання</h3>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_par_sl">Проведення парламентських слухань</a></li>                    <li><a href="http://static.rada.gov.ua/zakon/new/par_sl/index.htm">Хроніка парламентських слухань</a></li>                </ul>            </div>        </div>    </li>    <li >        <a href="#"  class="root">Законодавство</a>        <div class="submenu">            <div class="submenu_col">                <h3>Нормативно-правова база України</h3>                <ul>                    <li><a href="http://zakon.rada.gov.ua/go">Законодавство України</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/a#Find">Пошук за реквізитами</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/nn">Надходження законодавства</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/c">Міжнародні документи</a></li>                    <li><a href="https://zakon.rada.gov.ua/go/translation">Переклади документів</a></li>                                        <li><a href="http://zakon.rada.gov.ua/go/d">Популярні документи</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/perv">Первинні законодавчі акти</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/koms">Розподіл за комітетами ВР</a></li>                    <li><a href=http://zakon.rada.gov.ua/go/termin>Термінологія законодавства</a></li>                    <li><a href="https://zakon.rada.gov.ua/go/eurovoc">Тезаурус «Eurovoc» </a></li>                    <li><a href="http://zakon.rada.gov.ua/go/krym">Законодавство АР Крим</a></li>                                    </ul>            </div>            <div class="submenu_col">                <h3>Правова база діяльності Парламенту</h3>                <ul>                    <li><a href="http://zakon.rada.gov.ua/go/254%D0%BA/96-%D0%B2%D1%80">Конституція України</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/1861-17">Закон "Про Регламент Верховної Ради України"</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/2790-12">Закон "Про статус народного депутата України</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/116/95-%E2%F0">Закон "Про комітети Верховної Ради України</a></li>					                    <li><a href="http://zakon.rada.gov.ua/go/769/11-%D1%80%D0%B3">Положення про Апарат Верховної Ради України</a></li>                    <li><a href="http://zakon.rada.gov.ua/go/pravbase">Повний перелік документів</a></li>                </ul>            </div>        </div>    </li>    <li >        <a href="#"  class="root">Очищення влади</a>        <div class="submenu">            <div class="submenu_col">                <ul>                    <li><a href="https://www.rada.gov.ua/documents/ochischenia_vlady/98904.html">Загальна інформація</a></li>                    <li><a href="https://www.rada.gov.ua/documents/ochischenia_vlady/98905.html">Документи, якими керується Апарат Верховної Ради України при проведенні перевірки достовірності відомостей щодо застосування заборон передбачених положеннями Закону України «Про очищення влади»</a></li>                    <li><a href="https://www.rada.gov.ua/documents/ochischenia_vlady/98907.html">Перелік посад та осіб, щодо яких проводиться перевірка</a></li>                </ul>            </div>        </div>    </li>    <li >        <a href="#"  class="root">Міжнародна діяльність</a>        <div class="submenu">            <div class="submenu_col">                <h3>Міжпарламентські зв'язки</h3>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/mpz2/organizations.mpo_s">Міжнародні парламентські організації</a></li>                    <li><a href="https://www.ipu.org/national-parliaments">Національні парламенти (база даних РARLINE)</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/mpz2/organizations.perm_delegations">Постійні делегації Верховної Ради України</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/mpz2/organizations.dep_groups">Депутатські групи з міжпарламентських зв'язків із зарубіжними країнами</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/mpz2/organizations.asambleas">Міжпарламентські асамблеї</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/mpz2/organizations.inter_commissions">Спільні міжпарламентські комісії</a></li>                                                        </ul>            </div>            <div class="submenu_col">                <h3>Європейська інтеграція</h3>                <ul>                    <li><a href="http://zakon4.rada.gov.ua/rada/show/984_a11">Угода про асоціацію між Україною та ЄС</a></li>                    <li><a href="https://www.rada.gov.ua/documents/interparlam/110358.html">Стан ратифікації Угоди про асоціацію між Україною та ЄС</a></li>                                    </ul>            </div>        </div>    </li>    <li >        <a href="#"  class="root">Інформація</a>        <div class="submenu">            <div class="submenu_col">                <h3>Оперативна інформація</h3>                <ul>                                                                              <p> Кандидати на посади членів Вищої ради правосуддя</p>                 <ul>                    <li><a href="https://www.rada.gov.ua/documents/kand_na_pos/kand_na_radprav/166668.html">Список кандидатів</a></li>                                    </ul>                <p> Кандидати на посаду судді Конституційного Суду України</p>                 <ul>                    <li><a href="https://www.rada.gov.ua/documents/kand_na_pos/kand_na_konst_sud/">Список кандидатів</a></li>                                    </ul>                <p>Кандидати на посади членів Рахункової палати</p>                 <ul>                    <li><a href="https://www.rada.gov.ua/documents/kand_na_pos/kand_rah_pal/189668.html">Список кандидатів</a></li>                 </ul>                                    <p> ДЕРЖАВНА СЛУЖБА В АПАРАТІ </p>                 <ul>                    <li><a href="http://vrkadry.rada.gov.ua/news/dijalnist/dobir_personal/konkurs/73064.html">Конкурс на зайняття вакантних посад</a></li>                 </ul>                                    </ul>            </div>            <div class="submenu_col">                <h3>Довідкова інформація</h3>                <ul>                    <li><a href="http://itd.rada.gov.ua/PublicPolicy">Повний цикл публічної політики</a></li>                    <li><a href="https://www.rada.gov.ua/news/Novyny/Parlamentskyj_dovidnyk_znamennykh_i_pamyatnykh_dat/">Довідник знаменних і пам'ятних дат ВР України</a></li>                    <li><a href="https://www.rada.gov.ua/news/dovikova_inf/127534.html">Години прийому службової кореспонденції від юридичних осіб</a></li>                    <li><a href="https://www.rada.gov.ua/documents/origin_docum/2592.html">Положення про екскурсії та експозиції</a></li>                                    </ul>                <p>Господарсько-фінансова діяльність</p>                 <ul>                                        <li><a href="https://www.rada.gov.ua/documents/gosp_fin_dij_doc/bd_zap/">Бюджетні запити</a></li>                    <li><a href="https://www.rada.gov.ua/documents/gosp_fin_dij_doc/p_bd_pr/">Паспорти бюджетних програм</a></li>                    <li><a href="https://www.rada.gov.ua/documents/gosp_fin_dij_doc/inf_bd/">Інформація про бюджет</a></li>                     <li><a href="https://www.rada.gov.ua/documents/gosp_fin_dij_doc/der_zak/">Державні закупівлі</a></li>                    <li><a href="https://www.rada.gov.ua/documents/gosp_fin_dij_doc/vnt_audyt/">Внутрішній аудит</a></li>                    <li><a href="https://www.rada.gov.ua/documents/gosp_fin_dij_doc/komnsecii-nd/">Компенсації народним депутатам України для оренди житла</a></li>                    <li><a href="https://www.rada.gov.ua/documents/gosp_fin_dij_doc/other/">Інше</a></li>                 </ul>            </div>            <div class="submenu_col">                <h3>Запити на інформацію</h3>                <p>Довідки з питань доступу до публічної інформації</p>                <ul>                    <li><a href="https://www.rada.gov.ua/documents/dostpubinfo/45915.html">Документи якими керується Апарат ВР України у питаннях доступу до публічної інформації</a></li>                    <li><a href="https://www.rada.gov.ua/documents/dostpubinfo/dodatkov_pub_info">Додаткові матеріали з питань доступу до публічної інформації</a></li>                    <li><a href="https://www.rada.gov.ua/documents/dostpubinfo/45916.html">Види інформації, якою володіє Апарат ВР України</a></li>                    <li><a href="https://www.rada.gov.ua/documents/dostpubinfo/zvity_pubinf/">Звіти</a></li>                    <li><a href="https://www.rada.gov.ua/documents/dostpubinfo/203446.html">Довідки з питань доступу до публічної інформації</a></li>                </ul>                <p>Форми доступу до публічної інформації</p>                <ul>                    <li><a href="https://itd.rada.gov.ua/publicInfo/">Електронна форма запиту</a></li>                                        <li><a href="http://static.rada.gov.ua/site/ukr/pubinf/info_req_blank.pdf">Паперова форма запиту</a></li>                    <li><a href="mailto:infzapyt@rada.gov.ua">Електронна адреса запиту</a></li>                </ul>                <p>Звернення громадян</p>                <ul>                    <li><a href="http://itd.rada.gov.ua/services/appeal-of-citizens/">Електронна форма</a></li>                </ul>            </div>           <div class="submenu_col">                <br>                <h3>ЗAПОБІГАННЯ ТА ПРОТИДІЯ КОРУПЦІЇ</h3>                            </div>                                     </div>    </li>    <li >        <a href="#"  class="root">Контакти</a>        <div class="submenu">                        <div class="submenu_col">                <h3>Звернення громадян</h3>                <ul>                                        <li><a href="http://vzvernen.rada.gov.ua">Управління з питань звернень громадян</a></li>                    <li><a href="http://itd.rada.gov.ua/services/appeal-of-citizens/">Електронна форма</a></li>                </ul>            </div>                       <div class="submenu_col">                <h3 style = "font-size: 11px" >Заявка на відвідування пленарних засідань</h3>                <ul>                    <li><a href="http://zakon.rada.gov.ua/go/694/14-%D1%80%D0%B3">Розпорядження Голови Верховної Ради України</a></li>                </ul>                <ul>                    <li><a href="https://www.rada.gov.ua/99824.html">Правила перебування у будинку Верховної Ради України осіб, допущених на відкриті пленарні засідання Верховної Ради України</a></li>                </ul>                                <ul>                    <li><a href="http://itd.rada.gov.ua/SessionRequest">Електронна форма заявки</a></li>                </ul>            </div>        </div>    </li>    <li >        <a href="#"  class="root">Ресурси</a>        <div class="submenu">            <div class="submenu_col">                <h3>Україна. Адмін.тер.устрій</h3>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/z7503/a002">Статистика</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/z7503/zv.cf1">Пошук за реквізитами</a></li>                </ul>                <p>                    Довідники                </p>                <ul>                                                                                <li><a href="http://static.rada.gov.ua/zakon/new/NEWSAIT/ADM/dov/zmist.html">Довідник телефонів та поштових адрес Верховної Ради Автономної Республіки Крим та місцевих рад</a></li>                </ul>                <p> Нормативно-правові акти з питань адміністративно-територіального устрою України</p>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/z7503/A035">Пошук по областях</a></li>                    <li><a href="http://w1.c1.rada.gov.ua/pls/z7503/a034">Пошук по роках</a></li>                </ul>                <P>                    Місцеві вибори                </P>                <ul>                    <li><a href="https://www.rada.gov.ua/news/205955.html">Місцеві вибори 2020</a></li>                    <li><a href="https://www.rada.gov.ua/news/205954.html">Позачергові вибори</a></li>                    <li><a href="https://www.rada.gov.ua/news/46076.html">Місцеві вибори попереднього скликання</a></li>                                   </ul>            </div>            <div class="submenu_col">                <h3>Інформаційні ресурси</h3>                <P>                    Інформаційні ресурси Верховної Ради України                </P>                <ul>                    <li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_komitis_site">Веб-сайти комітетів Верховної Ради України</a></li>                    <li><a href="http://vrkadry.rada.gov.ua/">Веб-сайт Управління кадрів Апарату Верховної Ради України</a></li>                                                            <li><a href="http://lib.rada.gov.ua/">Бібліотечно-бібліографічні ресурси</a></li>                    <li><a href="https://iportal.rada.gov.ua//documents">Електронний архів документів</a></li>                                        <li><a href="http://tv.rada.gov.ua/">Державне підприємство «Парламентський телеканал «Рада»» </a></li>                    <li><a href="http://radabook.com/">Парламентське видавництво</a></li>                    <li><a href="https://www.rada.gov.ua/documents/upr_zhbud/">Управління житловими будинками</a></li>                                    </ul>                <p>                    Зовнішні інформаційні ресурси                </p>                <ul>                    <li><a href="http://www.golos.com.ua/">Газета Верховної Ради "Голос України"</a></li>                   </ul>            </div>            <div class="submenu_col">                <h3>Веб-сайти органів держ. влади</h3>                <ul>                    <li><a href="https://president.gov.ua/">Президент України</a></li>                </ul>                <p>                    Виконавча влада                </p>                <ul>                    <li><a href="https://www.kmu.gov.ua/ua">Кабінет Міністрів України</a></li>                </ul>                <P>                    Судова влада                </P>                <ul>                    <li><a href="https://supreme.court.gov.ua/supreme/">Верховний Суд</a></li>                    <li><a href="http://www.ccu.gov.ua/">Конституційний Суд України</a></li>                    <li><a href="https://hcac.court.gov.ua/hcac/">Вищий антикорупційний суд</a></li>                </ul>                <P>                    Інші державні органи                </P>                <ul>                    <li><a href="http://www.cvk.gov.ua/">Центральна виборча комісія України</a></li>                    <li><a href="http://www.rainbow.gov.ua/">Рада національної безпеки і оборони України</a></li>                    <li><a href="http://www.ombudsman.gov.ua/">Уповноважений з прав людини</a></li>                    <li><a href="https://rp.gov.ua">Рахункова палата України</a></li>                </ul>            </div>    </li>    <li  class="last">        <a href="#"  class="root">Новини</a>        <div class="submenu">            <div class="submenu_col">                <h3>Оперативні новини</h3>                <ul>                    <li><a href="https://www.rada.gov.ua/news/Povidomlennya/">Повідомлення</a></li>                    <li><a href="https://www.rada.gov.ua/preview/anonsy_podij/">Анонси подій</a></li>                    <li><a href="https://www.rada.gov.ua/news/Plenarni_zasidannya/">Пленарні засідання</a></li>                    <li><a href="https://www.rada.gov.ua/news/Novyny/Parlamentski_slukhannya/">Парламентські слухання</a></li>                    <li><a href="https://www.rada.gov.ua/news/Novyny/Dni_Uryadu/">Дні Уряду</a></li>                </ul>            </div>            <div class="submenu_col">                <h3>Огляди ЗМІ</h3>                <ul>                                        <li><a href="http://lib.rada.gov.ua/static/LIBRARY/monitor/degist-region.htm">Огляд регіональної преси</a></li>                    <li><a href="https://www.rada.gov.ua/documents/Oglad_reg_ZMIvf/49243.html">Архів оглядів регіональної преси</a></li>                    <li><a href="https://www.rada.gov.ua/documents/Parlam_visti/">Парламентські вісті</a></li>                </ul>            </div>            <div class="submenu_col">                <h3>Мультимедіа</h3>                <ul>                    <li><a href="https://www.rada.gov.ua/gallery/">Фото</a></li>                    <li><a href="https://www.rada.gov.ua/video/">Відео</a></li>                    <li><a href="https://www.rada.gov.ua/audio/">Аудіо</a></li>                </ul>            </div>        </div>    </li></ul><!-- cut TOP MENU-->                                    </div>         </div>	<!-- end header --><!--Content-->	<div class="main">    
+         <link href="https://static.rada.gov.ua/css/vru_custom.css" rel="stylesheet" type="text/css" media="screen" />
+         <link href="https://static.rada.gov.ua/css/ui.autocomplete.css" rel="stylesheet" type="text/css" media="screen" />
+         <!--[if IE]>
+                 <link href="https://static.rada.gov.ua/css/vru_custom_ie.css" rel="stylesheet" type="text/css" media="screen" />
+         <![endif]-->
+         <div id="PlsqlBody">
+         <!--
+         192.168.6.5
+         https://iportal.rada.gov.ua/page_hf/header_zp?title=%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%96%20%D0%B4%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D0%B8%20%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8&ma=1
+         -->
+     
+
+        <script src="https://iportal.rada.gov.ua/sources/default/gallery/jquery.jcarousel.pack.js" type="text/javascript"></script>
+        <link href="https://iportal.rada.gov.ua/sources/default/gallery/jquery.jcarousel.css" type="text/css" rel="stylesheet">
+        <link href="https://iportal.rada.gov.ua/sources/default/gallery/skin.css" type="text/css" rel="stylesheet">
+
+        <style type="text/css">
+          .jcarousel-skin-tango .jcarousel-container-horizontal {
+              width: 85%;
+          }
+
+          .jcarousel-skin-tango .jcarousel-clip-horizontal {
+              width: 100%;
+          }
+          
+          #PlsqlBody {
+              margin: 0;
+              padding-bottom: 0;
+          }
+        
+        </style>
+     
+
+            <div id="content-all">
+    
+
+      <div class="heading">
+        <div class="block_submenu">
+          <div class="information_block_ins">
+            <h3>
+              <a class="show_section">Чисельність - 395 (станом на 22.10.2025) </a>
+              <span><b>Народні депутати України</b>
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div class="information_block">
+        <br>
+        <div class="information_block_ins">
+    
+<!--
+   CALLER info:
+   owner =SITE2
+   name =P_DEPUTAT_LIST
+   lineno =123
+   caller_t =PROCEDURE
+  -->
+<script>
+            $(document).ready(function(){
+               if (!$(".breadcrumbs").lenght) {
+               $("#content-all").prepend('<div class="breadcrumbs"><a href="http://iportal.rada.gov.ua/">Головна</a> &gt; Склад і структура</a> &gt; Народні депутати України</a> &gt</div>');
+              }
+            });
+           </script>
+<a id="top"></a>
+<link href="https://static.rada.gov.ua/css/vru_mps.css" rel="stylesheet" type="text/css" media="screen" />
+
+  	<script type="text/javascript" src="https://static.rada.gov.ua/js/jquery.easing.1.3.js"></script>
+	  <script type="text/javascript" src="https://static.rada.gov.ua/js/jquery.scrolling.js"></script>
+  
+    <script type="text/javascript">
+    
+      function findMP(){
+            $('#divDeeperSearch').hide();               
+            $('#divInitials').hide();             
+            $('#divElParty').hide();   
+            $('#divElDistrict').hide();   
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').hide();  
+                    
+           $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) 
+                                    + '&' + $(document.frmFindMP).serialize(),
+                                    function(){$('#search_results').show();}
+                                    );                         
+                                    
+         return false;
+
+      };
+      
+      function isEnterPressed(e){
+        var keynum;
+
+        if(window.event) // IE
+          {
+          keynum = e.keyCode;
+          }
+        else if(e.which) // Netscape/Firefox/Opera
+          {
+          keynum = e.which;
+          }
+        if (keynum == 13) {return true;}
+        else {return false;}
+      }      
+   
+      $(function() {    
+
+			$('#btnAllMPS,#btnMPSOut,a.sel_abc,a.sel_elparty,a.sel_pidrozdil,a.sel_gender,a.sel_age,a.shortbtn').scroll({
+				animSpeed:1000, //ms
+				easing:'easeInOutCubic',
+				event:'click'
+			});
+              
+        // вибірка всіх депутатів
+        $('#btnAllMPS').click(function(){
+            $('#divDeeperSearch').hide();               
+            $('#divInitials').hide();               
+            $('#divElParty').hide(); 
+            $('#divElDistrict').hide();   
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').hide();  
+ 
+            $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10),
+                                    function(){$('#search_results').show();}
+                                    );                        
+                  
+          });       
+          
+        // вибірка депутатів які вибули
+        $('#btnMPSOut').click(function(){
+            $('#divDeeperSearch').hide();               
+            $('#divInitials').hide();             
+            $('#divElParty').hide(); 
+            $('#divElDistrict').hide();     
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').hide();  
+ 
+            $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) + '&' +
+                                    encodeURIComponent('pid_id')+'=-3',
+                                    function(){$('#search_results').show();}
+                                    );                        
+                  
+          });       
+                    
+               
+        // вибірка депутатів за літерою алфавіту        
+       $('.sel_abc').click(function(event){
+         $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) + '&' + 
+                                    encodeURIComponent('dep_keyword')+'=' + encodeURIComponent($(event.target).text()),
+                                    function(){$('#search_results').show();}
+                                    );
+         });                
+
+        // вибірка депутатів за віком       
+       $('.sel_age').click(function(event){
+            $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) + '&' + 
+                                    encodeURIComponent('age_id')+'=' + encodeURIComponent($(event.target).attr('data-age')),
+                                    function(){
+                                      $('#search_results').show();
+                                      }
+                                    );
+         });              
+
+        // вибірка депутатів за статью       
+       $('.sel_gender').click(function(event){
+            $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) + '&' + 
+                                    encodeURIComponent('gender')+'=' + encodeURIComponent($(event.target).attr('data-gender')),
+                                    function(){$('#search_results').show();}
+                                    );
+         });   
+        
+        // вибірка депутатів за підрозділом комітетом/фракцією       
+       $('.sel_pidrozdil').click(function(event){
+            $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) + '&' + 
+                                    encodeURIComponent('pid_id')+'=' + encodeURIComponent($(event.target).attr('data-pid_id')),
+                                    function(){$('#search_results').show();}
+                                    );
+         }); 
+           
+        // вибірка депутатів за партийним списком     
+       $('.sel_elparty').click(function(event){
+            $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) + '&' + 
+                                    encodeURIComponent('party_id')+'=' + encodeURIComponent($(event.target).attr('data-party_id')),
+                                    function(){$('#search_results').show();}
+                                    );
+         }); 
+
+        $('#btnInitials').click(function(){
+            $('#search_results').hide();
+            $('#divDeeperSearch').show();               
+            $('#divInitials').slideDown('normal');               
+            $('#divElParty').hide();  
+            $('#divElDistrict').hide();                
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').hide();               
+          });      
+          
+          
+        $('#btnElParty').click(function(){
+            $('#search_results').hide();            
+            $('#divDeeperSearch').show();               
+            $('#divInitials').hide();               
+            $('#divElParty').slideDown('normal');      
+            $('#divElDistrict').hide();            
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').hide();               
+          });    
+
+        $('#btnElDistrict').click(function(){
+            $('#divDeeperSearch').hide();               
+            $('#divInitials').hide();             
+            $('#divElParty').hide(); 
+            $('#divElDistrict').hide();     
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').hide();  
+ 
+            $('#search_results').load('fetch_mps',
+                                    encodeURIComponent('skl_id')+'=' + encodeURIComponent(10) + '&' +
+                                    encodeURIComponent('district')+'=y',
+                                    function(){$('#search_results').show();}
+                                    );                        
+                  
+          });       
+
+        $('#btnFractions').click(function(){
+            $('#search_results').hide();
+            $('#divDeeperSearch').show();               
+            $('#divInitials').hide();               
+            $('#divElParty').hide();               
+            $('#divElDistrict').hide();              
+            $('#divFaction').slideDown('normal');               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').hide();               
+          });    
+
+        $('#btnKomitis').click(function(){
+            $('#search_results').hide(); 
+            $('#divDeeperSearch').show();               
+            $('#divInitials').hide();               
+            $('#divElParty').hide();     
+            $('#divElDistrict').hide();                        
+            $('#divFaction').hide();               
+            $('#divKomitis').slideDown('normal');               
+            $('#divGender').hide();               
+            $('#divAge').hide();               
+          });    
+
+        $('#btnGender').click(function(){
+            $('#search_results').hide();
+            $('#divDeeperSearch').show();               
+            $('#divInitials').hide();               
+            $('#divElParty').hide();     
+            $('#divElDistrict').hide();                        
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').slideDown('normal');               
+            $('#divAge').hide();               
+          });
+          
+        $('#btnAge').click(function(){
+            $('#search_results').hide();
+            $('#divDeeperSearch').show();               
+            $('#divInitials').hide();               
+            $('#divElParty').hide();     
+            $('#divElDistrict').hide();                        
+            $('#divFaction').hide();               
+            $('#divKomitis').hide();               
+            $('#divGender').hide();               
+            $('#divAge').slideDown('normal');   
+          });         
+              
+      });    
+    </script>  
+  
+
+   <div class="info_box_with">
+     <p>Конституційний склад Верховної Ради України - 450 народних депутатів України, які обираються на основі загального, рівного і прямого виборчого права шляхом таємного голосування строком на 5 років.</p>
+   </div>
+  
+
+   <div class="info_box"> 
+   
+     <div class="col-half">
+       <h2>Народні депутати України</h2>
+       <ul class="links">
+         <li><a id="btnAllMPS" href="#search_res">Всі депутати</a></li>
+         <li><a id="btnInitials" onclick="javascript: return false;" href="#">За прізвищем</a></li>
+         <li><a id="btnElParty" onclick="javascript: return false;" href="#">За партійними списками (на момент обрання)</a></li>
+         <li><a id="btnElDistrict" onclick="javascript: return false;" href="#">Обрані по одномандатних округах</a></li>
+         <li><a id="btnFractions" onclick="javascript: return false;" href="#">За фракціями та групами</a></li>
+         <li><a id="btnKomitis" onclick="javascript: return false;" href="#">За комітетами</a></li>
+         <li><a href="/pls/radan_gs09/ns_zal_frack">За розміщенням у сесійній залі</a></li>
+         <li><a id="btnGender" onclick="javascript: return false;" href="#">За статтю</a></li>
+         <li><a id="btnAge" onclick="javascript: return false;" href="#">За віком</a></li>
+         <li><a id="btnMPSOut" href="#search_res">Народні депутати, які вибули</a></li>         
+       </ul>
+     </div>
+
+       <div class="col-half col-last">
+         <h2>Народні депутати України минулих скликань</h2>
+         <ul class="links">
+<li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=9">VIII скликання (2014-2019)</a></li>
+<li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=8">VII скликання (2012-2014)</a></li>
+<li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=7">VI скликання (2007-2012)</a></li>
+<li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=6">V скликання (2006-2007)</a></li>
+<li><a href="http://w1.c1.rada.gov.ua/pls/site2/p_deputat_list?skl=5">IV скликання (2002-2006)</a></li>
+<li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/d_index_arh?skl=3">III скликання (1998-2002)</a></li>
+<li><a href="http://w1.c1.rada.gov.ua/pls/radan_gs09/d_index_arh?skl=2">II скликання (1994-1998)</a></li>
+<li><a href="https://static.rada.gov.ua/zakon/new/NEWSAIT/DEPUTAT1/spisok1.htm">I скликання (1990-1994)</a></li>
+
+         </ul>       
+       </div>
+     </div> 
+    
+
+         <div id="divDeeperSearch" style="display:none;">
+       
+
+          <div id="divInitials" class="info_box_with_border TextCentered" style="display:none;">
+            
+<a class="sel_abc" href="#search_res"">А</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Б</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">В</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Г</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Д</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Є</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Ж</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">З</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">І</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">К</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Л</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">М</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Н</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">О</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">П</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Р</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">С</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Т</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">У</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Ф</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Х</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Ц</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Ч</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Ш</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Ю</a>&nbsp;&nbsp;&nbsp;
+<a class="sel_abc" href="#search_res"">Я</a>&nbsp;&nbsp;&nbsp;
+
+          </div>
+       
+
+          <div id="divElParty" class="info_box_with_border" style="display:none;">
+       
+<div class="col-half"><ul class="links">
+<li><a class="sel_elparty" data-party_id="226" href="#search_res">ПОЛІТИЧНА ПАРТІЯ "СЛУГА НАРОДУ"</a><sup>(123)</sup></li>
+<li><a class="sel_elparty" data-party_id="227" href="#search_res">Політична партія "ОПОЗИЦІЙНА ПЛАТФОРМА - ЗА ЖИТТЯ"</a><sup>(27)</sup></li>
+<li><a class="sel_elparty" data-party_id="17" href="#search_res">політична партія Всеукраїнське об'єднання "Батьківщина"</a><sup>(24)</sup></li>
+</ul></div>
+<div class="col-half col-last"><ul class="links">
+<li><a class="sel_elparty" data-party_id="228" href="#search_res">Політична партія "Європейська Солідарність"</a><sup>(22)</sup></li>
+<li><a class="sel_elparty" data-party_id="229" href="#search_res">Політична Партія "ГОЛОС"</a><sup>(17)</sup></li>
+</ul></div>
+
+          </div>
+       
+
+          <div id="divFaction" class="info_box_with_border" style="display:none;">
+       
+<div class="col-half"><ul class="links">
+<li><a class="sel_pidrozdil" data-pid_id="3025" href="#search_res">Фракція ПОЛІТИЧНОЇ ПАРТІЇ "СЛУГА НАРОДУ"</a><sup>(229)</sup></li>
+<li><a class="sel_pidrozdil" data-pid_id="3027" href="#search_res">Фракція політичної партії Всеукраїнське об'єднання "Батьківщина" у Верховній Раді України дев'ятого скликання</a><sup>(25)</sup></li>
+<li><a class="sel_pidrozdil" data-pid_id="3028" href="#search_res">Фракція ПОЛІТИЧНОЇ ПАРТІЇ "ЄВРОПЕЙСЬКА СОЛІДАРНІСТЬ"</a><sup>(26)</sup></li>
+<li><a class="sel_pidrozdil" data-pid_id="3029" href="#search_res">Фракція Політичної Партії "ГОЛОС" у Верховній Раді України дев'ятого скликання</a><sup>(19)</sup></li>
+</ul></div>
+<div class="col-half col-last"><ul class="links">
+<li><a class="sel_pidrozdil" data-pid_id="3244" href="#search_res">Депутатська група "Партія "За майбутнє"</a><sup>(17)</sup></li>
+<li><a class="sel_pidrozdil" data-pid_id="3222" href="#search_res">Депутатська група "ДОВІРА"</a><sup>(19)</sup></li>
+<li><a class="sel_pidrozdil" data-pid_id="3319" href="#search_res">Депутатська група "Платформа за життя та мир"</a><sup>(21)</sup></li>
+<li><a class="sel_pidrozdil" data-pid_id="3321" href="#search_res">Депутатська група "Відновлення України"</a><sup>(17)</sup></li>
+<br><li><a class="sel_pidrozdil" data-pid_id="-1" href="#search_res">Народні депутати, які не входять до складу жодної фракції чи групи</a></li>
+</ul></div>
+
+          </div>
+       
+
+          <div id="divKomitis" class="info_box_with_border" style="display:none;">
+       
+<div class="col-half"><ul class="links">
+<li><a  class="sel_pidrozdil" data-pid_id="3002" href="#search_res">Комітет з питань аграрної та земельної політики</a><sup>(31)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3003" href="#search_res">Комітет з питань антикорупційної політики</a><sup>(11)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3004" href="#search_res">Комітет з питань бюджету</a><sup>(37)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3005" href="#search_res">Комітет з питань гуманітарної та інформаційної політики</a><sup>(17)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3006" href="#search_res">Комітет з питань екологічної політики та природокористування</a><sup>(16)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3007" href="#search_res">Комітет з питань економічного розвитку</a><sup>(15)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3008" href="#search_res">Комітет з питань енергетики та житлово-комунальних послуг</a><sup>(24)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3009" href="#search_res">Комітет з питань здоров'я нації, медичної допомоги та медичного страхування</a><sup>(16)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3010" href="#search_res">Комітет з питань зовнішньої політики та міжпарламентського співробітництва</a><sup>(14)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3293" href="#search_res">Комітет з питань інтеграції України до Європейського Союзу</a><sup>(8)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3012" href="#search_res">Комітет з питань молоді і спорту</a><sup>(7)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3013" href="#search_res">Комітет з питань національної безпеки, оборони та розвідки</a><sup>(19)</sup></li>
+</ul></div>
+<div class="col-half col-last"><ul class="links">
+<li><a  class="sel_pidrozdil" data-pid_id="3014" href="#search_res">Комітет з питань організації державної влади, місцевого самоврядування, регіонального розвитку та містобудування</a><sup>(27)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3015" href="#search_res">Комітет з питань освіти, науки та інновацій</a><sup>(11)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3359" href="#search_res">Комітет з питань прав людини, деокупації та реінтеграції тимчасово окупованих територій України, національних меншин і міжнаціональних відносин</a><sup>(10)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3017" href="#search_res">Комітет з питань правової політики</a><sup>(18)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3018" href="#search_res">Комітет з питань правоохоронної діяльності</a><sup>(22)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3019" href="#search_res">Комітет з питань Регламенту, депутатської етики та організації роботи Верховної Ради України</a><sup>(10)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3020" href="#search_res">Комітет з питань свободи слова</a><sup>(3)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3021" href="#search_res">Комітет з питань соціальної політики та захисту прав ветеранів</a><sup>(10)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3022" href="#search_res">Комітет з питань транспорту та інфраструктури</a><sup>(22)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3023" href="#search_res">Комітет з питань фінансів, податкової та митної політики</a><sup>(29)</sup></li>
+<li><a  class="sel_pidrozdil" data-pid_id="3024" href="#search_res">Комітет з питань цифрової трансформації</a><sup>(8)</sup></li>
+<br><li><a class="sel_pidrozdil" data-pid_id="-2" href="#search_res">Народні депутати, які не входять до складу жодного комітету</a></li>
+</ul></div>
+
+          </div>
+       
+
+          <div id="divGender" class="info_box_with_border" style="display:none;">
+            <div class="col-half">
+              <ul class="links">
+                <li><a class="sel_gender" href="#search_res" data-gender="1">Чоловіки</a></li>
+              </ul>
+            </div>
+            <div class="col-half col-last"> 
+              <ul class="links">
+                <li><a class="sel_gender" href="#search_res" data-gender="2">Жінки</a></li>
+              </ul>
+            </div>
+          </div>
+       
+
+          <div id="divAge" class="info_box_with_border" style="display:none;">
+            <div class="col-half">
+              <ul class="links">
+                <li><a href="#search_res" class="sel_age" data-age="1">До 27 років</a></li>
+                <li><a href="#search_res" class="sel_age" data-age="2">Від 28 до 34 років включно</a></li>
+                <li><a href="#search_res" class="sel_age" data-age="3" onclick="javascript: return false;">Від 35 до 45 років включно</a></li>
+              </ul>
+            </div>
+            <div class="col-half col-last"> 
+              <ul class="links">
+                <li><a href="#search_res" class="sel_age" data-age="4">Від 46 до 54 років включно</a></li>
+                <li><a href="#search_res" class="sel_age" data-age="5">Від 55 до 59 років включно</a></li>
+                <li><a href="#search_res" class="sel_age" data-age="6">Від 60  років та більше</a></li>
+              </ul>
+            </div>
+          </div>
+       
+</div>
+
+   <div class="info_box feedback">
+     <form name="frmFindMP" onkeypress="if(isEnterPressed(event)){findMP(); return false;}"> 
+       <label class="legend" for="dep_keyword" style="display:inline;">Ключове слово:</label>
+       <input name="dep_keyword" 
+              class="text-input" 
+              id="dep_keyword" 
+              onfocus = "if (this.value == 'Прізвище, Номер округу'){ this.value = ''; }"
+              onblur  = "if (this.value == '') { this.value = 'Прізвище, Номер округу'; }" 
+              type="text" 
+              size="25"
+              maxLength="150"               
+              placeholder="Прізвище, Номер округу"
+              value="Прізвище, Номер округу"/
+              autofocus>
+       <a class="shortbtn" onclick="javascript: findMP();" href="#search_res">Пошук</a>
+     </form>
+   </div>
+  
+<a id="search_res"></a>
+<div id="search_results" class="info_box result_box" style="display:none;">
+</div>
+
+              </div>     
+            </div>     
+       
+</div><!-- footer -->    <div id="empty"></div>    <div id="footer">    	<div class="footer">        	<div class="footer_ins">        		<div class="footer_mask"></div>                <div class="copy">                	 &copy; Верховна Рада України 1994-2025<br>                     програмно-технічна підтримка — Управління комп'ютеризованих систем<br>					                 </div>            </div>            </div>    </div>    <!-- end footer --></div></body></html>
